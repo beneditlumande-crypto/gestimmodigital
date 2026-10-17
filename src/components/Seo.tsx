@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-export const SITE_URL = "https://www.gestimmodigital.com";
+export const SITE_URL = "https://gestimmodigital.lovable.app";
 const OG_IMAGE = `${SITE_URL}/favicon.png`;
 
 interface SeoProps {
