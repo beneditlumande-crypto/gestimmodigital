@@ -16,7 +16,7 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-dark/35" />
         <div className="absolute inset-0 bg-gradient-to-b from-dark/65 via-dark/30 to-dark/75" />
       </div>
-      <div className="container relative z-10 px-5 pb-20 pt-44 text-center md:px-10 md:pb-28 md:pt-56 lg:px-16">
+      <div className="container relative z-10 px-5 pb-20 pt-32 text-center md:px-10 md:pb-28 md:pt-44 lg:px-16">
         <p className="eyebrow !bg-card mb-7 animate-fade-in-up">Immobilier &amp; Marketing Digital à Kinshasa</p>
         <h1 className="mx-auto mb-7 max-w-4xl text-balance text-[2.4rem] font-display font-semibold leading-[1.08] text-dark-foreground animate-fade-in-up sm:text-[3.6rem] lg:text-[4.6rem]">
           Votre partenaire en Immobilier &amp; Solutions Digitales
