@@ -7,6 +7,7 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import WhyUsSection from "@/components/WhyUsSection";
 import ProcessSection from "@/components/ProcessSection";
 import CtaBanner from "@/components/CtaBanner";
+import PortfolioSection from "@/components/PortfolioSection";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/components/Seo";
 
@@ -90,6 +91,7 @@ const Index = () => {
       <HeroSection />
       <ServicesPreview />
       <PropertiesPreview />
+      <PortfolioSection />
       <WhyUsSection />
       <ProcessSection />
       <TestimonialsSection />

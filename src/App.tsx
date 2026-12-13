@@ -13,6 +13,7 @@ import RendezVous from "./pages/RendezVous";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
+import Realisations from "./pages/Realisations";
 
 import WhatsAppButton from "./components/WhatsAppButton";
 import { VersionChecker } from "./components/VersionChecker";
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<Services />} />
           <Route path="/biens" element={<Properties />} />
+          <Route path="/realisations" element={<Realisations />} />
           <Route path="/a-propos" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/devis" element={<Devis />} />

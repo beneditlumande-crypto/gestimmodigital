@@ -18,6 +18,7 @@ const navItems = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Biens", href: "/biens" },
+  { label: "Réalisations", href: "/realisations" },
   { label: "À Propos", href: "/a-propos" },
   { label: "Devis", href: "/devis" },
   { label: "Rendez-vous", href: "/rendez-vous" },

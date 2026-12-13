@@ -6,6 +6,7 @@ const navItems = [
   { label: "Accueil", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Biens", href: "/biens" },
+  { label: "Réalisations", href: "/realisations" },
   { label: "Devis", href: "/devis" },
   { label: "Rendez-vous", href: "/rendez-vous" },
   { label: "À Propos", href: "/a-propos" },
@@ -30,7 +31,7 @@ const Navbar = () => {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
           {navItems.map((item) => (
             <Link
               key={item.href}
