@@ -45,17 +45,13 @@ Deno.serve(async (req) => {
       { auth: { persistSession: false } },
     );
 
-    // Only accept a freshly uploaded, not-yet-claimed proof file
+    // Validate the uploaded object, never query private payment records here.
     const { data: objs } = await supabase.storage
       .from("payment-proofs")
       .list("", { search: proofPath, limit: 1 });
     const obj = objs?.find((o) => o.name === proofPath);
     const fresh = obj?.created_at && Date.now() - new Date(obj.created_at).getTime() < 30 * 60 * 1000;
-    const { count: used } = await supabase
-      .from("consultation_payments")
-      .select("id", { count: "exact", head: true })
-      .eq("proof_path", proofPath);
-    if (!obj || !fresh || (used ?? 0) > 0) {
+    if (!obj || !fresh) {
       return new Response(JSON.stringify({ error: "Preuve de paiement invalide" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -77,6 +73,14 @@ Deno.serve(async (req) => {
     });
 
     if (dbError) {
+      // A unique proof path makes retries harmless. The public response must
+      // not reveal whether a private consultation already used this proof.
+      if (dbError.code === "23505") {
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
       console.error("DB insert failed:", dbError.message);
       return new Response(JSON.stringify({ error: "Enregistrement impossible" }), {
         status: 500,
@@ -84,11 +88,9 @@ Deno.serve(async (req) => {
       });
     }
 
-    let proofLink = "non disponible";
-    const { data: signed } = await supabase.storage
-      .from("payment-proofs")
-      .createSignedUrl(proofPath, 60 * 60 * 24 * 7);
-    if (signed?.signedUrl) proofLink = signed.signedUrl;
+    // Emails point to the administration page, not a bearer file URL.
+    // Opening the proof there requires a current administrator session.
+    const proofLink = "https://www.gestimmodigital.com/admin";
 
     const adminHtml = `
       <h2>Nouvelle consultation stratégique (60 min) — paiement à vérifier</h2>
@@ -100,7 +102,7 @@ Deno.serve(async (req) => {
       <p><strong>Montant :</strong> 50 USD</p>
       <p><strong>Moyen de paiement :</strong> M-Pesa</p>
       <p><strong>Numéro utilisé :</strong> ${esc(payerNumber)}</p>
-      <p><strong>Preuve de paiement :</strong> <a href="${esc(proofLink)}">Ouvrir la preuve</a> (lien valable 7 jours)</p>
+      <p><strong>Preuve de paiement :</strong> <a href="${esc(proofLink)}">Consulter dans l’espace administration</a> — connexion administrateur requise, onglet Consultations payantes.</p>
       <p><strong>Commentaire :</strong></p>
       <p style="white-space:pre-wrap">${esc(comment || "aucun")}</p>
       <hr />
@@ -108,14 +110,14 @@ Deno.serve(async (req) => {
       <p><strong>Reçue le :</strong> ${esc(kinshasaNow())} (Kinshasa)</p>
     `;
 
-    const notified = await sendEmail({
+    await sendEmail({
       to: NOTIFY_TO,
       subject: `Consultation stratégique — ${name} le ${date} à ${time} (paiement à vérifier)`,
       html: adminHtml,
       replyTo: email,
     });
 
-    const replied = await sendEmail({
+    await sendEmail({
       to: email,
       subject: "Demande de consultation stratégique reçue – Gestimmo Digital",
       html: autoReplyHtml(
@@ -124,7 +126,7 @@ Deno.serve(async (req) => {
       ),
     });
 
-    return new Response(JSON.stringify({ ok: true, notified, replied }), {
+    return new Response(JSON.stringify({ ok: true }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

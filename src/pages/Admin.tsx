@@ -96,6 +96,22 @@ const Admin = () => {
   const [reviewingId, setReviewingId] = useState<string | null>(null);
   const { toast } = useToast();
 
+  const openProof = async (path: string) => {
+    const viewer = window.open("about:blank", "_blank");
+    if (viewer) viewer.opener = null;
+    const { data, error } = await supabase.storage.from("payment-proofs").download(path);
+    if (error || !data) {
+      viewer?.close();
+      toast({ title: "Preuve inaccessible", description: "Vérifiez votre accès administrateur et réessayez.", variant: "destructive" });
+      return;
+    }
+    const url = URL.createObjectURL(data);
+    if (viewer) viewer.location.replace(url);
+    else window.location.assign(url);
+    // This local URL is not a reusable storage credential.
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+
   const reviewConsultation = async (id: string, status: "valide" | "refuse") => {
     const reason = window.prompt(
       status === "valide"
@@ -310,7 +326,13 @@ const Admin = () => {
                 <tr key={String(r.id ?? i)} className="border-b border-border last:border-0 hover:bg-accent/40">
                   {cols.map((c) => (
                     <td key={c.key} className="px-4 py-3 align-top text-muted-foreground max-w-xs">
-                      <span className="line-clamp-3 whitespace-pre-wrap break-words">{fmt(c.key, r[c.key])}</span>
+                      {c.key === "proof_path" && r[c.key] ? (
+                        <button onClick={() => openProof(String(r[c.key]))} className="text-primary hover:underline">
+                          Ouvrir la preuve
+                        </button>
+                      ) : (
+                        <span className="line-clamp-3 whitespace-pre-wrap break-words">{fmt(c.key, r[c.key])}</span>
+                      )}
                     </td>
                   ))}
                   {tab === "consultations" && (
