@@ -174,6 +174,40 @@ const Services = () => {
             </p>
           </div>
 
+          {/* Bandeau défilant : aperçu de tous les services, la liste est doublée pour boucler sans coupure */}
+          <div className="marquee-mask overflow-hidden mb-14" data-testid="services-page-marquee">
+            <div className="marquee-track flex w-max" style={{ animationDuration: "70s" }}>
+              {[0, 1].map((copy) => (
+                <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
+                  {services.map((s) => (
+                    <li key={s.title} className="mr-5 w-[220px] shrink-0 sm:w-[260px]">
+                      <Link
+                        to={`#${slugifyService(s.title)}`}
+                        tabIndex={copy === 1 ? -1 : undefined}
+                        className="group block h-full overflow-hidden rounded-3xl border border-border bg-tint transition-colors duration-300 hover:border-primary/50"
+                      >
+                        <div className="aspect-[16/10] overflow-hidden">
+                          <img
+                            src={s.image}
+                            alt=""
+                            loading="lazy"
+                            width={1024}
+                            height={640}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="flex items-center gap-3 p-4">
+                          <s.icon size={20} className="shrink-0 text-primary" />
+                          <span className="font-display text-sm font-semibold text-foreground">{s.title}</span>
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+
           <Reveal>
             <div id="conseil-strategique" className="scroll-mt-24 max-w-6xl mx-auto mb-14 bg-card rounded-xl overflow-hidden border border-border hover:border-primary/30 hover:shadow-lg transition-all duration-300 group">
               <div className="relative h-56 md:h-72 lg:h-80 overflow-hidden">
