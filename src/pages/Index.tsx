@@ -88,8 +88,8 @@ const Index = () => {
       />
       <Navbar />
       <HeroSection />
-      <PropertiesPreview />
       <ServicesPreview />
+      <PropertiesPreview />
       <WhyUsSection />
       <ProcessSection />
       <TestimonialsSection />

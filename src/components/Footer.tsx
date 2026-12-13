@@ -12,7 +12,6 @@ import {
   ArrowUp,
   Send,
 } from "lucide-react";
-import logoAsset from "@/assets/gestimmo-logo.jpg.asset.json";
 import { SERVICE_OPTIONS, slugifyService } from "@/lib/services";
 
 const navItems = [
@@ -77,21 +76,6 @@ const Footer = () => {
           {/* Column 1: Identity */}
           <div className="space-y-5">
             <div className="flex items-center gap-3">
-              <img
-                src={logoAsset.url}
-                alt="Gestimmo Digital"
-                width={56}
-                height={56}
-                loading="lazy"
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (!img.dataset.fallback) {
-                    img.dataset.fallback = "1";
-                    img.src = "/favicon.png";
-                  }
-                }}
-                className="h-14 w-14 shrink-0 rounded-full object-contain bg-white p-1 ring-1 ring-white/25"
-              />
               <div>
                 <h3 className="font-display text-xl font-bold leading-tight text-white">
                   Gestimmo <span className="text-[hsl(var(--primary-glow))]">Digital</span>
