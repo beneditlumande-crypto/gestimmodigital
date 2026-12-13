@@ -120,7 +120,7 @@ const Footer = () => {
 
           {/* Column 2: Navigation */}
           <div>
-            <h4 className="font-display font-semibold mb-5 text-base">Navigation</h4>
+            <h4 className="font-display font-semibold mb-5 text-base text-dark-foreground">Navigation</h4>
             <ul className="flex flex-col gap-2.5 text-sm opacity-85">
               {navItems.map((item) => (
                 <li key={item.href}>
@@ -137,7 +137,7 @@ const Footer = () => {
 
           {/* Column 3: Services */}
           <div>
-            <h4 className="font-display font-semibold mb-5 text-base">Services</h4>
+            <h4 className="font-display font-semibold mb-5 text-base text-dark-foreground">Services</h4>
             <ul className="flex flex-col gap-2.5 text-sm opacity-85">
               {featuredServices.map((service) => (
                 <li key={service}>
@@ -162,7 +162,7 @@ const Footer = () => {
 
           {/* Column 4: Contact */}
           <div>
-            <h4 className="font-display font-semibold mb-5 text-base">Contact</h4>
+            <h4 className="font-display font-semibold mb-5 text-base text-dark-foreground">Contact</h4>
             <ul className="flex flex-col gap-3.5 text-sm opacity-85">
               <li>
                 <a

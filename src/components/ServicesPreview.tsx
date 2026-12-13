@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Building2, Home, Globe, TrendingUp, Bot, Compass, ArrowRight } from "lucide-react";
-import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 
 const services = [
@@ -51,23 +50,32 @@ const ServicesPreview = () => {
             </Link>
           }
         />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 80}>
-              <div className="group flex h-full flex-col rounded-3xl border border-primary/15 bg-tint p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-elegant">
-                <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-card shadow-card">
-                  <s.icon size={26} className="text-primary" />
-                </div>
-                <h3 className="mb-3 text-xl font-display font-semibold text-foreground">{s.title}</h3>
-                <p className="mb-6 text-[0.95rem] text-muted-foreground">{s.description}</p>
-                <Link
-                  to="/services"
-                  className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-3"
+      </div>
+      {/* Défilement automatique : la liste est doublée pour boucler sans coupure */}
+      <div className="marquee-mask overflow-hidden" data-testid="services-marquee">
+        <div className="marquee-track flex w-max">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
+              {services.map((s) => (
+                <li
+                  key={s.title}
+                  className="group mr-6 flex w-[280px] shrink-0 flex-col rounded-3xl border border-border bg-tint p-8 transition-colors duration-300 hover:border-primary/50 sm:w-[340px]"
                 >
-                  En savoir plus <ArrowRight size={15} />
-                </Link>
-              </div>
-            </Reveal>
+                  <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-card shadow-card">
+                    <s.icon size={26} className="text-primary" />
+                  </div>
+                  <h3 className="mb-3 text-xl font-display font-semibold text-foreground">{s.title}</h3>
+                  <p className="mb-6 text-[0.95rem] text-muted-foreground">{s.description}</p>
+                  <Link
+                    to="/services"
+                    tabIndex={copy === 1 ? -1 : undefined}
+                    className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-3"
+                  >
+                    En savoir plus <ArrowRight size={15} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           ))}
         </div>
       </div>

@@ -6,59 +6,59 @@
 
 @layer base {
   :root {
-    /* Editorial tech luxe : blanc cassé, bleu nuit, bleu de marque, or discret */
-    --background: 40 20% 99%;
-    --foreground: 222 60% 8%;
+    /* Couleurs reprises de trexaagency.com : rose #E0407F, encre prune #1D1020, fond rosé #F9EBF2 */
+    --background: 0 0% 100%;
+    --foreground: 289 33% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 60% 8%;
+    --card-foreground: 289 33% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 60% 8%;
+    --popover-foreground: 289 33% 9%;
 
-    --primary: 217 91% 44%;
+    --primary: 336 72% 56%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 217 91% 62%;
+    --primary-glow: 337 82% 68%;
 
-    --secondary: 220 30% 96%;
-    --secondary-foreground: 222 60% 10%;
+    --secondary: 330 54% 96%;
+    --secondary-foreground: 289 33% 9%;
 
-    --muted: 220 24% 95%;
-    --muted-foreground: 222 26% 30%;
+    --muted: 330 40% 96%;
+    --muted-foreground: 318 10% 36%;
 
-    --accent: 217 60% 95%;
-    --accent-foreground: 217 91% 32%;
+    --accent: 330 54% 95%;
+    --accent-foreground: 336 62% 45%;
 
-    --tint: 217 100% 97%;
+    --tint: 330 54% 95%;
 
     --gold: 42 60% 48%;
-    --gold-foreground: 222 60% 8%;
+    --gold-foreground: 289 33% 9%;
 
     --destructive: 0 72% 46%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 20% 88%;
-    --input: 220 20% 88%;
-    --ring: 217 91% 44%;
+    --border: 332 52% 89%;
+    --input: 332 52% 89%;
+    --ring: 336 72% 56%;
 
     --radius: 0.75rem;
 
-    --dark: 222 60% 9%;
+    --dark: 289 33% 9%;
     --dark-foreground: 0 0% 100%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(222 60% 12%), hsl(217 91% 38%));
-    --gradient-subtle: linear-gradient(180deg, hsl(40 20% 99%), hsl(220 26% 96%));
-    --shadow-elegant: 0 20px 50px -24px hsl(222 60% 12% / 0.28);
-    --shadow-card: 0 1px 2px hsl(222 40% 12% / 0.05), 0 10px 30px -18px hsl(222 40% 12% / 0.25);
+    --gradient-primary: linear-gradient(135deg, hsl(289 33% 12%), hsl(336 72% 50%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(330 54% 96%));
+    --shadow-elegant: 0 20px 50px -24px hsl(289 33% 12% / 0.28);
+    --shadow-card: 0 1px 2px hsl(289 33% 12% / 0.05), 0 10px 30px -18px hsl(289 33% 12% / 0.22);
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 60% 8%;
-    --sidebar-primary: 217 91% 44%;
+    --sidebar-foreground: 289 33% 9%;
+    --sidebar-primary: 336 72% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 30% 96%;
-    --sidebar-accent-foreground: 222 60% 10%;
-    --sidebar-border: 220 20% 88%;
-    --sidebar-ring: 217 91% 44%;
+    --sidebar-accent: 330 54% 96%;
+    --sidebar-accent-foreground: 289 33% 9%;
+    --sidebar-border: 332 52% 89%;
+    --sidebar-ring: 336 72% 56%;
   }
 }
 
@@ -135,7 +135,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-4 font-body text-[0.95rem] font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-4 font-body text-[0.95rem] font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:brightness-90;
     box-shadow: 0 16px 32px -12px hsl(var(--primary) / 0.55);
   }
 
@@ -148,9 +148,37 @@
     letter-spacing: 0.14em;
   }
 
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .marquee-track {
+    animation: marquee 45s linear infinite;
+  }
+
+  .marquee-mask:hover .marquee-track,
+  .marquee-mask:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-mask {
+      overflow-x: auto;
+    }
+    .marquee-track {
+      animation: none;
+    }
+  }
+
   .rule-gold {
     background-image: linear-gradient(90deg, hsl(var(--gold)), hsl(var(--gold) / 0));
   }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 /* Masquer le badge "Edit with Lovable" injecté sur le site publié */
