@@ -13,4 +13,5 @@
 - [ ] Après le redéploiement de www.gestimmodigital.com : valider l'adresse dans Google Search Console (balise déjà ajoutée) puis envoyer https://www.gestimmodigital.com/sitemap.xml — attend le redéploiement Vercel.
 
 ## Sécurité sélectionnée
-- [ ] Vérifier les rôles privés, les rendez-vous en attente et la protection des preuves, puis actualiser les quatre alertes sélectionnées.
+- [x] Vérifier les protections, tester les soumissions répétées et les refus publics, puis actualiser les quatre alertes sélectionnées.
+- [ ] Vérifier l’ouverture d’une preuve avec un compte administrateur réel — attend une connexion du propriétaire dans l’aperçu ; aucun compte de test créé.
