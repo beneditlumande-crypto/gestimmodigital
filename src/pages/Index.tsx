@@ -4,6 +4,9 @@ import HeroSection from "@/components/HeroSection";
 import ServicesPreview from "@/components/ServicesPreview";
 import PropertiesPreview from "@/components/PropertiesPreview";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import WhyUsSection from "@/components/WhyUsSection";
+import ProcessSection from "@/components/ProcessSection";
+import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/components/Seo";
 
@@ -85,9 +88,12 @@ const Index = () => {
       />
       <Navbar />
       <HeroSection />
-      <ServicesPreview />
       <PropertiesPreview />
+      <ServicesPreview />
+      <WhyUsSection />
+      <ProcessSection />
       <TestimonialsSection />
+      <CtaBanner />
       <Footer />
     </div>
   );

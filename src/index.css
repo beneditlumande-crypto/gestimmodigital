@@ -29,6 +29,8 @@
     --accent: 217 60% 95%;
     --accent-foreground: 217 91% 32%;
 
+    --tint: 217 100% 97%;
+
     --gold: 42 60% 48%;
     --gold-foreground: 222 60% 8%;
 
@@ -120,6 +122,30 @@
   .card-premium:hover {
     @apply -translate-y-1 border-primary/30;
     box-shadow: var(--shadow-elegant);
+  }
+
+  .bg-glow {
+    background-image:
+      radial-gradient(circle at 10% 18%, hsl(var(--primary-glow) / 0.22), transparent 42%),
+      radial-gradient(circle at 92% 88%, hsl(var(--primary-glow) / 0.12), transparent 40%);
+  }
+
+  .shadow-cta {
+    box-shadow: 0 16px 32px -12px hsl(var(--primary) / 0.55);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-4 font-body text-[0.95rem] font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90;
+    box-shadow: 0 16px 32px -12px hsl(var(--primary) / 0.55);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-foreground/80 bg-card px-7 py-4 font-body text-[0.95rem] font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full bg-accent px-4 py-1.5 font-body text-xs font-semibold uppercase text-primary;
+    letter-spacing: 0.14em;
   }
 
   .rule-gold {

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import SectionHeader from "@/components/SectionHeader";
 import property1 from "@/assets/property-1.jpg";
 import property2 from "@/assets/property-2.jpg";
 import property3 from "@/assets/property-3.jpg";
@@ -31,19 +32,24 @@ const properties = [
 
 const PropertiesPreview = () => {
   return (
-    <section className="py-20 bg-background">
-      <div className="container px-4">
-        <div className="text-center mb-14">
-          <p className="text-primary font-semibold tracking-widest uppercase text-xs mb-2">Immobilier</p>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-            Biens en Vedette
-          </h2>
-          <div className="w-16 h-1 bg-primary mx-auto mt-4 rounded-full" />
-        </div>
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+    <section className="bg-tint py-20 md:py-28">
+      <div className="container px-5 md:px-10 lg:px-16">
+        <SectionHeader
+          onTint
+          eyebrow="Immobilier"
+          title="Des biens sélectionnés à Kinshasa"
+          description="Villas, appartements et bureaux dans les meilleurs quartiers de la capitale."
+          action={
+            <Link to="/biens" className="btn-primary group">
+              Voir tous les biens
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          }
+        />
+        <div className="grid gap-6 md:grid-cols-3">
           {properties.map((p, i) => (
             <Reveal key={p.title} delay={i * 120}>
-              <div className="bg-card rounded-xl overflow-hidden border border-border group hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 h-full">
+              <div className="bg-card rounded-3xl overflow-hidden border border-primary/15 group hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 h-full">
                 <div className="aspect-[4/3] overflow-hidden relative">
                   <img
                     src={p.image}
@@ -73,14 +79,6 @@ const PropertiesPreview = () => {
               </div>
             </Reveal>
           ))}
-        </div>
-        <div className="text-center mt-10">
-          <Link
-            to="/biens"
-            className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all"
-          >
-            Voir tous les biens <ArrowRight size={16} />
-          </Link>
         </div>
       </div>
     </section>

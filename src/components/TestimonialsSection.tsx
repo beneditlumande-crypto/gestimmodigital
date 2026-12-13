@@ -1,4 +1,5 @@
-import { Star } from "lucide-react";
+import { Star, Quote } from "lucide-react";
+import SectionHeader from "@/components/SectionHeader";
 import Reveal from "@/components/Reveal";
 
 const testimonials = [
@@ -24,32 +25,29 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   return (
-    <section className="py-20 bg-secondary">
-      <div className="container px-4">
-        <div className="text-center mb-14">
-          <p className="text-primary font-semibold tracking-widest uppercase text-xs mb-2">Témoignages</p>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-            Ce que disent nos clients
-          </h2>
-          <div className="w-16 h-1 bg-primary mx-auto mt-4 rounded-full" />
-        </div>
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+    <section className="bg-background py-20 md:py-28">
+      <div className="container px-5 md:px-10 lg:px-16">
+        <SectionHeader
+          eyebrow="Témoignages"
+          title="Ce que disent nos clients"
+          description="Des particuliers et des entreprises qui nous font confiance à Kinshasa."
+        />
+        <div className="grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 150}>
-              <div className="bg-card rounded-xl p-6 border border-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
-                <div className="flex gap-1 mb-4">
+            <Reveal key={t.name} delay={i * 120}>
+              <figure className="relative flex h-full flex-col rounded-3xl border border-primary/20 bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-elegant">
+                <Quote size={40} className="absolute right-7 top-7 fill-primary/15 text-primary/15" aria-hidden />
+                <div className="mb-5 flex gap-1">
                   {Array.from({ length: t.rating }).map((_, j) => (
                     <Star key={j} size={16} className="fill-primary text-primary" />
                   ))}
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4 italic">
-                  "{t.text}"
-                </p>
-                <div>
-                  <p className="font-display font-semibold text-foreground text-sm">{t.name}</p>
-                  <p className="text-muted-foreground text-xs">{t.role}</p>
-                </div>
-              </div>
+                <blockquote className="mb-6 text-base text-foreground">« {t.text} »</blockquote>
+                <figcaption className="mt-auto">
+                  <p className="font-display text-sm font-semibold text-primary">{t.name}</p>
+                  <p className="text-xs text-muted-foreground">{t.role}</p>
+                </figcaption>
+              </figure>
             </Reveal>
           ))}
         </div>
