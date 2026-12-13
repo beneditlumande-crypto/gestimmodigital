@@ -3,3 +3,8 @@
 - [x] Reproduire le portfolio fourni avec six démonstrations clairement identifiées
 - [x] Ajouter filtres, aperçus interactifs et liens depuis le menu et le pied de page
 - [x] Vérifier les interactions et l'affichage sur ordinateur et téléphone
+
+## Erreurs du navigateur
+
+- [x] Ajouter l’icône manquante pour les requêtes automatiques à /favicon.ico
+- [ ] Identifier l’origine de toolbar.js — en attente de l’adresse complète du fichier demandée au propriétaire
