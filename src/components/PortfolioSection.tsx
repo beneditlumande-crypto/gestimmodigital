@@ -43,7 +43,7 @@ const PortfolioSection = ({ standalone = false }: { standalone?: boolean }) => {
           {projects.filter((project) => category === "Tous" || project.category === category).map((project) => (
             <article key={project.id} className="group overflow-hidden rounded-2xl border border-border bg-card/75 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-elegant">
               <button onClick={() => { setSelected(project); setTab(0); }} aria-label={`Voir la démonstration : ${project.title}`} className="relative block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
-                <img src={project.image} alt={`Maquette ${project.category} sur ordinateur et téléphone`} width={512} height={512} loading="lazy" className="aspect-[1.9/1] w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+                <img src={project.image} alt={`Maquette ${project.category} sur ordinateur et téléphone`} width={512} height={512} loading="eager" className="aspect-[1.9/1] w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
                 <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-card/95 px-3 py-2 text-xs font-semibold text-primary shadow-card"><project.icon size={15} />{project.category}</span>
               </button>
               <div className="p-5 sm:p-6">
