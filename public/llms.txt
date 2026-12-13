@@ -8,10 +8,11 @@ Contact : contact.gestimmodigital@gmail.com — WhatsApp : +243 82 97 91 356 —
 
 ## Pages
 
-- [Accueil](/): Présentation de l'agence et de ses services.
-- [Services](/services): Les 13 services immobiliers et digitaux de l'agence.
-- [Biens immobiliers](/biens): Biens à vendre et à louer à Kinshasa.
-- [À propos](/a-propos): L'équipe, la mission et les valeurs de Gestimmo Digital.
-- [Contact](/contact): Formulaire de contact et coordonnées.
-- [Demande de devis](/devis): Obtenir un devis gratuit pour un projet.
-- [Prendre rendez-vous](/rendez-vous): Réserver une consultation stratégique.
+- [Accueil](https://www.gestimmodigital.com/): Présentation de l'agence et de ses services.
+- [Services](https://www.gestimmodigital.com/services): Les 13 services immobiliers et digitaux de l'agence.
+- [Biens immobiliers](https://www.gestimmodigital.com/biens): Biens à vendre et à louer à Kinshasa.
+- [Réalisations](https://www.gestimmodigital.com/realisations): Démonstrations de sites web par secteur (concepts illustratifs).
+- [À propos](https://www.gestimmodigital.com/a-propos): L'équipe, la mission et les valeurs de Gestimmo Digital.
+- [Contact](https://www.gestimmodigital.com/contact): Formulaire de contact et coordonnées.
+- [Demande de devis](https://www.gestimmodigital.com/devis): Obtenir un devis gratuit pour un projet.
+- [Prendre rendez-vous](https://www.gestimmodigital.com/rendez-vous): Réserver une consultation stratégique.

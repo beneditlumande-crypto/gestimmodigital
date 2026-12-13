@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-gratte-ciels.jpg";
+import heroImage from "@/assets/hero-gratte-ciels.webp";
+import heroImageSmall from "@/assets/hero-gratte-ciels-800.webp";
 
 const HeroSection = () => {
   return (
@@ -8,7 +9,12 @@ const HeroSection = () => {
       <div className="absolute inset-0">
         <img
           src={heroImage}
-          alt="Gratte-ciels modernes, symbole d’immobilier premium et de solutions digitales"
+          srcSet={`${heroImageSmall} 800w, ${heroImage} 1600w`}
+          sizes="100vw"
+          width={1600}
+          height={1067}
+          decoding="async"
+          alt="Gratte-ciels modernes illustrant l’agence immobilière et digitale Gestimmo Digital à Kinshasa"
           className="h-full w-full object-cover object-center animate-fade-in"
           loading="eager"
           fetchPriority="high"
@@ -19,7 +25,7 @@ const HeroSection = () => {
       <div className="container relative z-10 px-5 pb-20 pt-32 text-center md:px-10 md:pb-28 md:pt-44 lg:px-16">
         <p className="eyebrow !bg-card mb-7 animate-fade-in-up">Immobilier &amp; Marketing Digital à Kinshasa</p>
         <h1 className="mx-auto mb-7 max-w-4xl text-balance text-[2.4rem] font-display font-semibold leading-[1.08] text-dark-foreground animate-fade-in-up sm:text-[3.6rem] lg:text-[4.6rem]">
-          Votre partenaire en Immobilier &amp; Solutions Digitales
+          Votre partenaire en Immobilier &amp; Solutions Digitales à Kinshasa
         </h1>
         <p className="mx-auto mb-10 max-w-2xl text-base text-dark-foreground/90 animate-fade-in-up md:text-xl">
           Nous accompagnons particuliers, professionnels et entreprises dans leurs projets

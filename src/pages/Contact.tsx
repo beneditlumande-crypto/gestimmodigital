@@ -64,6 +64,7 @@ const Contact = () => {
         title="Contact | Gestimmo Digital à Kinshasa, RDC"
         description="Contactez Gestimmo Digital à Kinshasa : téléphone, WhatsApp +243 82 97 91 356 et formulaire en ligne pour vos projets immobiliers et digitaux en RDC."
         path="/contact"
+        breadcrumb="Contact"
         keywords="contact agence immobilière Kinshasa, WhatsApp Gestimmo Digital, contact marketing digital RDC"
       />
       <Navbar />
@@ -72,7 +73,7 @@ const Contact = () => {
           <div className="text-center mb-16">
             <p className="text-primary font-semibold tracking-widest uppercase text-xs mb-2">Parlons de votre projet</p>
             <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground">
-              Contactez-nous
+              Contactez Gestimmo Digital à Kinshasa
             </h1>
             <div className="w-16 h-1 bg-primary mx-auto mt-4 rounded-full" />
           </div>

@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
-import property1 from "@/assets/property-1.jpg";
-import property2 from "@/assets/property-2.jpg";
-import property3 from "@/assets/property-3.jpg";
+import property1 from "@/assets/property-1.webp";
+import property2 from "@/assets/property-2.webp";
+import property3 from "@/assets/property-3.webp";
 
 const properties = [
   {
@@ -53,7 +53,10 @@ const PropertiesPreview = () => {
                 <div className="aspect-[4/3] overflow-hidden relative">
                   <img
                     src={p.image}
-                    alt={p.title}
+                    alt={`${p.title} — ${p.location}`}
+                    width={800}
+                    height={800}
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     loading="lazy"
                   />

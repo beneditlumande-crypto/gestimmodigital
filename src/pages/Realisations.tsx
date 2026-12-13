@@ -5,7 +5,7 @@ import PortfolioSection from "@/components/PortfolioSection";
 
 const Realisations = () => (
   <div className="min-h-screen bg-background pt-16 lg:pt-[4.5rem]">
-    <Seo title="Réalisations & démonstrations | Gestimmo Digital" description="Découvrez les concepts de sites Gestimmo Digital : immobilier à Kinshasa, e-commerce, restauration, hôtellerie, entreprise et formation." path="/realisations" />
+    <Seo title="Sites web à Kinshasa : réalisations & démos | Gestimmo Digital" description="Démonstrations de sites web conçus par Gestimmo Digital à Kinshasa : immobilier, e-commerce, restauration, hôtellerie, entreprise et formation." path="/realisations" breadcrumb="Réalisations" keywords="création site web Kinshasa, site e-commerce RDC, site restaurant Kinshasa, site hôtel Kinshasa, portfolio agence digitale Kinshasa" />
     <Navbar />
     <main><PortfolioSection standalone /></main>
     <Footer />

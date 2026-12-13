@@ -67,9 +67,10 @@ const Devis = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title="Demande de devis gratuit | Gestimmo Digital RDC"
+        title="Devis gratuit à Kinshasa : site web & immobilier | Gestimmo"
         description="Recevez un devis gratuit et personnalisé pour vos projets immobiliers, site web, application web, marketing digital ou automatisation à Kinshasa, RDC."
         path="/devis"
+        breadcrumb="Demande de devis"
         keywords="devis gratuit site web Kinshasa, tarif marketing digital RDC, devis immobilier Kinshasa"
       />
       <Navbar />

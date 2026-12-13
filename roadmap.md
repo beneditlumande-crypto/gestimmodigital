@@ -8,3 +8,6 @@
 
 - [x] Ajouter l’icône manquante pour les requêtes automatiques à /favicon.ico
 - [ ] Identifier l’origine de toolbar.js — en attente de l’adresse complète du fichier demandée au propriétaire
+
+## Référencement Kinshasa
+- [ ] Après le redéploiement de www.gestimmodigital.com : valider l'adresse dans Google Search Console (balise déjà ajoutée) puis envoyer https://www.gestimmodigital.com/sitemap.xml — attend le redéploiement Vercel.

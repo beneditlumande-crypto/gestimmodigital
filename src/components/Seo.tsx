@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 
-export const SITE_URL = "https://gestimmodigital.lovable.app";
-const OG_IMAGE = `${SITE_URL}/favicon.png`;
+export const SITE_URL = "https://www.gestimmodigital.com";
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 interface SeoProps {
   title: string;
@@ -10,10 +10,27 @@ interface SeoProps {
   keywords?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  /** Nom de la page dans le fil d'Ariane (données structurées) ; absent sur l'accueil et les pages non indexées */
+  breadcrumb?: string;
 }
 
-const Seo = ({ title, description, path, keywords, jsonLd, noindex }: SeoProps) => {
+const Seo = ({ title, description, path, keywords, jsonLd, noindex, breadcrumb }: SeoProps) => {
   const url = `${SITE_URL}${path}`;
+  const schemas = [
+    ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+    ...(breadcrumb
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: breadcrumb, item: url },
+            ],
+          },
+        ]
+      : []),
+  ];
   return (
     <Helmet>
       <title>{title}</title>
@@ -35,8 +52,8 @@ const Seo = ({ title, description, path, keywords, jsonLd, noindex }: SeoProps) 
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={OG_IMAGE} />
 
-      {jsonLd && (
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      {schemas.length > 0 && (
+        <script type="application/ld+json">{JSON.stringify(schemas)}</script>
       )}
     </Helmet>
   );

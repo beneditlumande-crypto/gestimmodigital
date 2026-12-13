@@ -3,12 +3,12 @@ import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
-import property1 from "@/assets/property-1.jpg";
-import property2 from "@/assets/property-2.jpg";
-import property3 from "@/assets/property-3.jpg";
-import property4 from "@/assets/property-4.jpg";
-import property5 from "@/assets/property-5.jpg";
-import property6 from "@/assets/property-6.jpg";
+import property1 from "@/assets/property-1.webp";
+import property2 from "@/assets/property-2.webp";
+import property3 from "@/assets/property-3.webp";
+import property4 from "@/assets/property-4.webp";
+import property5 from "@/assets/property-5.webp";
+import property6 from "@/assets/property-6.webp";
 
 const properties = [
   {
@@ -84,8 +84,9 @@ const Properties = () => {
     <div className="min-h-screen bg-background">
       <Seo
         title="Biens immobiliers à Kinshasa | Gestimmo Digital"
-        description="Gestion immobilière à Kinshasa : maisons, appartements et terrains à louer ou à vendre (Gombe, Ngaliema, Bandalungwa, Mont-Ngafula). Agence immobilière de confiance en RDC."
+        description="Maisons, appartements, bureaux et terrains à vendre ou à louer à Kinshasa : Gombe, Ngaliema, Bandalungwa, Mont-Ngafula. Agence immobilière en RDC."
         path="/biens"
+        breadcrumb="Biens immobiliers à Kinshasa"
         keywords="agence immobilière Kinshasa, gestion immobilière Kinshasa, biens immobiliers Kinshasa, maison à louer Kinshasa, appartement à vendre Gombe, terrain RDC"
       />
       <Navbar />
@@ -94,7 +95,7 @@ const Properties = () => {
           <div className="text-center mb-16">
             <p className="text-primary font-semibold tracking-widest uppercase text-xs mb-2">Immobilier</p>
             <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground">
-              Nos Biens Disponibles
+              Biens immobiliers à Kinshasa
             </h1>
             <div className="w-16 h-1 bg-primary mx-auto mt-4 rounded-full" />
           </div>
@@ -107,7 +108,10 @@ const Properties = () => {
                 <div className="aspect-[4/3] overflow-hidden relative">
                   <img
                     src={p.image}
-                    alt={p.title}
+                    alt={`${p.title} — ${p.location}`}
+                    width={800}
+                    height={800}
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />

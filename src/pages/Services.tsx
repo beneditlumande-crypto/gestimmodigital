@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import Seo from "@/components/Seo";
+import Seo, { SITE_URL } from "@/components/Seo";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { Link, useLocation } from "react-router-dom";
@@ -143,6 +143,24 @@ const services = [
   },
 ];
 
+// Données structurées : chaque service est rattaché à l'agence et à sa zone, Kinshasa
+const servicesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Services de Gestimmo Digital à Kinshasa",
+  itemListElement: [{ title: "Conseil stratégique" }, ...services].map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Service",
+      name: s.title,
+      url: `${SITE_URL}/services#${slugifyService(s.title)}`,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: { "@type": "City", name: "Kinshasa" },
+    },
+  })),
+};
+
 const Services = () => {
   const location = useLocation();
 
@@ -156,9 +174,11 @@ const Services = () => {
     <div className="min-h-screen bg-background">
       <Seo
         title="Services immobiliers & digitaux à Kinshasa | Gestimmo Digital"
-        description="Découvrez nos services à Kinshasa : gestion et vente de biens, conseil stratégique, création de sites web, applications web, API, marketing digital, analyse de données, automatisation et IA."
+        description="Gestion immobilière, vente et location, création de sites web, marketing digital, SEO, automatisation et IA à Kinshasa. Devis gratuit en RDC."
         path="/services"
-        keywords="services immobiliers Kinshasa, conseil stratégique RDC, création site web Kinshasa, application web, intégration API, marketing digital RDC, analyse de données, automatisation, intelligence artificielle, référencement SEO Kinshasa"
+        breadcrumb="Services"
+        jsonLd={servicesJsonLd}
+        keywords="services immobiliers Kinshasa, gestion immobilière Kinshasa, agence marketing digital Kinshasa, conseil stratégique RDC, création site web Kinshasa, application web, intégration API, marketing digital RDC, analyse de données, automatisation, intelligence artificielle, référencement SEO Kinshasa"
       />
       <Navbar />
       <section className="pt-28 md:pt-32 pb-24">
@@ -166,7 +186,7 @@ const Services = () => {
           <div className="text-center mb-16">
             <p className="text-primary font-semibold tracking-widest uppercase text-xs mb-2">Nos expertises</p>
             <h1 className="text-3xl md:text-5xl font-display font-bold text-foreground">
-              Nos Services
+              Nos services immobiliers et digitaux à Kinshasa
             </h1>
             <div className="w-16 h-1 bg-primary mx-auto mt-4 rounded-full" />
             <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
@@ -213,7 +233,7 @@ const Services = () => {
               <div className="relative h-56 md:h-72 lg:h-80 overflow-hidden">
                 <img
                   src={imgConseil}
-                  alt="Conseil stratégique pour entreprises"
+                  alt="Conseil stratégique pour entreprises à Kinshasa"
                   loading="lazy"
                   width={1024}
                   height={640}
@@ -274,7 +294,7 @@ const Services = () => {
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
                     src={s.image}
-                    alt={s.title}
+                    alt={`${s.title} à Kinshasa — Gestimmo Digital`}
                     loading="lazy"
                     width={1024}
                     height={640}

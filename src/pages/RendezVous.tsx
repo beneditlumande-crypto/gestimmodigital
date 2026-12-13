@@ -125,6 +125,7 @@ const RendezVous = () => {
         title="Prendre rendez-vous | Consultation stratégique à Kinshasa"
         description="Réservez un rendez-vous ou une consultation stratégique avec Gestimmo Digital à Kinshasa pour vos projets immobiliers, web et de transformation digitale en RDC."
         path="/rendez-vous"
+        breadcrumb="Prendre rendez-vous"
         keywords="rendez-vous agence Kinshasa, consultation stratégique RDC, conseil immobilier Kinshasa"
       />
       <Navbar />

@@ -22,7 +22,7 @@ const jsonLd = [
       "Agence immobilière et de marketing digital à Kinshasa : gestion et vente de biens, création de sites web, applications web, automatisation, analyse de données et conseil stratégique en RDC.",
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.png`,
-    image: `${SITE_URL}/favicon.png`,
+    image: `${SITE_URL}/og-image.jpg`,
     telephone: "+243829791356",
     email: "contact.gestimmodigital@gmail.com",
     priceRange: "$$",
@@ -81,10 +81,10 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title="Gestimmo Digital | Immobilier & digital à Kinshasa"
-        description="Agence immobilière et de marketing digital à Kinshasa : gestion et vente de biens, création de sites web, applications web, automatisation, analyse de données et conseil stratégique en RDC."
+        title="Agence immobilière & digitale à Kinshasa | Gestimmo Digital"
+        description="Agence immobilière et marketing digital à Kinshasa (RDC) : gestion, vente et location de biens, création de sites web, SEO et automatisation. Devis gratuit."
         path="/"
-        keywords="agence immobilière Kinshasa, gestion immobilière Kinshasa, marketing digital Kinshasa, création de sites web Kinshasa, applications web, automatisation, analyse de données, conseil stratégique Kinshasa, immobilier RDC, Congo"
+        keywords="agence immobilière Kinshasa, gestion immobilière Kinshasa, location et vente Kinshasa, marketing digital Kinshasa, agence digitale Kinshasa, création de sites web Kinshasa, référencement SEO Kinshasa, applications web, automatisation, analyse de données, conseil stratégique Kinshasa, immobilier RDC, Congo"
         jsonLd={jsonLd}
       />
       <Navbar />

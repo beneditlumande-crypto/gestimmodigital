@@ -3,7 +3,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 
-const BASE_URL = "https://gestimmodigital.lovable.app";
+const BASE_URL = "https://www.gestimmodigital.com";
 
 interface SitemapEntry {
   path: string;
